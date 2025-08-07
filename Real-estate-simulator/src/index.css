@@ -1,0 +1,702 @@
+/* Import Bootstrap CSS */
+@import 'bootstrap/dist/css/bootstrap.min.css';
+
+/* Custom CSS Variables for Real Estate Simulator */
+:root {
+  /* Real Estate Simulator Design System */
+  --background: #f8fafc;
+  --foreground: #1e293b;
+  
+  --card: #ffffff;
+  --card-foreground: #1e293b;
+  
+  --popover: #ffffff;
+  --popover-foreground: #1e293b;
+  
+  /* Cyan Primary */
+  --primary: #00CED1;
+  --primary-foreground: #ffffff;
+  
+  /* Light Slate Secondary */
+  --secondary: #e2e8f0;
+  --secondary-foreground: #334155;
+  
+  /* Muted Light Slate */
+  --muted: #f1f5f9;
+  --muted-foreground: #64748b;
+  
+  /* Cyan Accent */
+  --accent: #008B8B;
+  --accent-foreground: #ffffff;
+  
+  /* Gold Accent Alternative */
+  --gold: #f59e0b;
+  --gold-foreground: #1e293b;
+  
+  --destructive: #ef4444;
+  --destructive-foreground: #fef2f2;
+  
+  --border: #e2e8f0;
+  --input: #f8fafc;
+  --ring: #00CED1;
+  
+  --radius: 0.5rem;
+  
+  --sidebar-background: #fafafa;
+  --sidebar-foreground: #404040;
+  --sidebar-primary: #171717;
+  --sidebar-primary-foreground: #fafafa;
+  --sidebar-accent: #f5f5f5;
+  --sidebar-accent-foreground: #171717;
+  --sidebar-border: #e5e7eb;
+  --sidebar-ring: #3b82f6;
+  
+  /* Custom colors for headings and highlights */
+  --heading-blue: #1e3a8a; /* Dark blue for headings */
+  --highlight-cyan: #008B8B; /* Dark cyan for highlighted output */
+  --highlight-text: #ffffff; /* White text for highlighted output */
+}
+
+/* Dark theme */
+[data-bs-theme="dark"] {
+  --background: #0f172a;
+  --foreground: #e2e8f0;
+  
+  --card: #1e293b;
+  --card-foreground: #e2e8f0;
+  
+  --popover: #1e293b;
+  --popover-foreground: #e2e8f0;
+  
+  --primary: #00CED1;
+  --primary-foreground: #ffffff;
+  
+  --secondary: #334155;
+  --secondary-foreground: #e2e8f0;
+  
+  --muted: #1e293b;
+  --muted-foreground: #94a3b8;
+  
+  --accent: #008B8B;
+  --accent-foreground: #ffffff;
+  
+  --gold: #f59e0b;
+  --gold-foreground: #0f172a;
+  
+  --destructive: #7f1d1d;
+  --destructive-foreground: #fef2f2;
+  
+  --border: #334155;
+  --input: #334155;
+  --ring: #00CED1;
+  
+  --sidebar-background: #171717;
+  --sidebar-foreground: #f5f5f5;
+  --sidebar-primary: #00CED1;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #262626;
+  --sidebar-accent-foreground: #f5f5f5;
+  --sidebar-border: #262626;
+  --sidebar-ring: #3b82f6;
+  
+  /* Custom colors from the image - changed to cyan */
+  --title-cyan: #00CED1; /* Cyan for component titles */
+  --highlight-cyan: #008B8B; /* Dark cyan for highlighted output */
+  --highlight-text: #ffffff; /* White text for highlighted output */
+  --heading-blue: #1e3a8a; /* Dark blue for headings */
+}
+
+/* Global heading styles - dark blue for all headings */
+.card-title {
+  color: var(--heading-blue) !important;
+  font-weight: 600;
+}
+
+.card-header .card-title {
+  color: var(--heading-blue) !important;
+}
+
+header .text-primary {
+  color: var(--heading-blue) !important;
+}
+
+header h1.text-primary {
+  color: var(--heading-blue) !important;
+}
+
+/* Light mode button styling - cyan buttons */
+.btn-primary {
+  background-color: var(--primary) !important;
+  border-color: var(--primary) !important;
+  color: var(--primary-foreground) !important;
+}
+
+.btn-primary:hover {
+  background-color: var(--accent) !important;
+  border-color: var(--accent) !important;
+  color: var(--accent-foreground) !important;
+}
+
+/* Global Styles */
+* {
+  border-color: var(--border);
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.6;
+  margin: 0;
+  padding: 0;
+}
+
+/* Dark mode body and header styles */
+[data-bs-theme="dark"] body {
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+[data-bs-theme="dark"] header {
+  background-color: var(--card) !important;
+  border-bottom-color: var(--border) !important;
+  color: var(--card-foreground) !important;
+}
+
+[data-bs-theme="dark"] .bg-light {
+  background-color: var(--card) !important;
+  color: var(--card-foreground) !important;
+}
+
+[data-bs-theme="dark"] .border-secondary {
+  border-color: var(--border) !important;
+}
+
+[data-bs-theme="dark"] .btn-outline-secondary {
+  border-color: var(--border);
+  color: var(--foreground);
+}
+
+[data-bs-theme="dark"] .btn-outline-secondary:hover {
+  background-color: var(--muted);
+  border-color: var(--border);
+  color: var(--foreground);
+}
+
+/* Additional dark mode overrides */
+[data-bs-theme="dark"] .bg-dark {
+  background-color: var(--card) !important;
+  color: var(--card-foreground) !important;
+}
+
+[data-bs-theme="dark"] .btn-outline-light {
+  border-color: var(--border);
+  color: var(--foreground);
+}
+
+[data-bs-theme="dark"] .btn-outline-light:hover {
+  background-color: var(--muted);
+  border-color: var(--border);
+  color: var(--foreground);
+}
+
+[data-bs-theme="dark"] .text-primary {
+  color: var(--primary) !important;
+}
+
+[data-bs-theme="dark"] .text-secondary {
+  color: var(--secondary-foreground) !important;
+}
+
+[data-bs-theme="dark"] .text-muted {
+  color: var(--muted-foreground) !important;
+}
+
+[data-bs-theme="dark"] .bg-primary {
+  background-color: var(--primary) !important;
+  color: var(--primary-foreground) !important;
+}
+
+[data-bs-theme="dark"] .bg-secondary {
+  background-color: var(--secondary) !important;
+  color: var(--secondary-foreground) !important;
+}
+
+[data-bs-theme="dark"] .bg-muted {
+  background-color: var(--muted) !important;
+  color: var(--muted-foreground) !important;
+}
+
+[data-bs-theme="dark"] .border {
+  border-color: var(--border) !important;
+}
+
+[data-bs-theme="dark"] .border-bottom {
+  border-bottom-color: var(--border) !important;
+}
+
+[data-bs-theme="dark"] .border-top {
+  border-top-color: var(--border) !important;
+}
+
+[data-bs-theme="dark"] .border-start {
+  border-left-color: var(--border) !important;
+}
+
+[data-bs-theme="dark"] .border-end {
+  border-right-color: var(--border) !important;
+}
+
+/* Component title styling to match the image */
+[data-bs-theme="dark"] .card-title {
+  color: var(--title-cyan) !important;
+  font-weight: 600;
+}
+
+[data-bs-theme="dark"] .card-header .card-title {
+  color: var(--title-cyan) !important;
+}
+
+/* Button styling to match the image */
+[data-bs-theme="dark"] .btn-primary {
+  background-color: var(--primary) !important;
+  border-color: var(--primary) !important;
+  color: var(--primary-foreground) !important;
+}
+
+[data-bs-theme="dark"] .btn-primary:hover {
+  background-color: var(--accent) !important;
+  border-color: var(--accent) !important;
+  color: var(--accent-foreground) !important;
+}
+
+[data-bs-theme="dark"] .btn-secondary {
+  background-color: var(--secondary) !important;
+  border-color: var(--border) !important;
+  color: var(--secondary-foreground) !important;
+}
+
+[data-bs-theme="dark"] .btn-secondary:hover {
+  background-color: var(--muted) !important;
+  border-color: var(--border) !important;
+  color: var(--foreground) !important;
+}
+
+/* Highlighted output styling to match the image */
+[data-bs-theme="dark"] .bg-primary.bg-opacity-10 {
+  background-color: var(--highlight-cyan) !important;
+  color: var(--highlight-text) !important;
+}
+
+[data-bs-theme="dark"] .bg-primary.bg-opacity-10 .text-white {
+  color: var(--highlight-text) !important;
+}
+
+[data-bs-theme="dark"] .bg-primary.bg-opacity-10 .fw-bold {
+  color: var(--highlight-text) !important;
+}
+
+/* Additional highlighted output styles */
+[data-bs-theme="dark"] .highlight-output {
+  background-color: var(--highlight-cyan) !important;
+  color: var(--highlight-text) !important;
+  padding: 0.75rem;
+  border-radius: var(--radius);
+}
+
+[data-bs-theme="dark"] .highlight-output .text-white {
+  color: var(--highlight-text) !important;
+}
+
+[data-bs-theme="dark"] .highlight-output .fw-bold {
+  color: var(--highlight-text) !important;
+}
+
+/* Header title styling to match the image */
+[data-bs-theme="dark"] header .text-primary {
+  color: var(--title-cyan) !important;
+}
+
+[data-bs-theme="dark"] header h1.text-primary {
+  color: var(--title-cyan) !important;
+}
+
+/* Form labels and text styling */
+[data-bs-theme="dark"] .form-label {
+  color: var(--foreground) !important;
+}
+
+[data-bs-theme="dark"] .text-muted {
+  color: var(--muted-foreground) !important;
+}
+
+/* Input field styling for dark mode */
+[data-bs-theme="dark"] .form-control {
+  background-color: var(--input) !important;
+  border-color: var(--border) !important;
+  color: var(--foreground) !important;
+}
+
+[data-bs-theme="dark"] .form-control:focus {
+  background-color: var(--input) !important;
+  border-color: var(--ring) !important;
+  color: var(--foreground) !important;
+  box-shadow: 0 0 0 0.2rem rgba(0, 206, 209, 0.25) !important;
+}
+
+[data-bs-theme="dark"] .form-select {
+  background-color: var(--input) !important;
+  border-color: var(--border) !important;
+  color: var(--foreground) !important;
+}
+
+[data-bs-theme="dark"] .form-select:focus {
+  background-color: var(--input) !important;
+  border-color: var(--ring) !important;
+  color: var(--foreground) !important;
+  box-shadow: 0 0 0 0.2rem rgba(0, 206, 209, 0.25) !important;
+}
+
+/* Radio button and checkbox styling for dark mode */
+[data-bs-theme="dark"] .form-check-input {
+  background-color: var(--input) !important;
+  border-color: var(--border) !important;
+}
+
+[data-bs-theme="dark"] .form-check-input:checked {
+  background-color: var(--primary) !important;
+  border-color: var(--primary) !important;
+}
+
+[data-bs-theme="dark"] .form-check-input:focus {
+  border-color: var(--ring) !important;
+  box-shadow: 0 0 0 0.2rem rgba(0, 206, 209, 0.25) !important;
+}
+
+[data-bs-theme="dark"] .form-check-label {
+  color: var(--foreground) !important;
+}
+
+/* Table styling for dark mode */
+[data-bs-theme="dark"] .table {
+  background-color: var(--card) !important;
+  color: var(--card-foreground) !important;
+}
+
+[data-bs-theme="dark"] .table-light {
+  background-color: var(--muted) !important;
+  color: var(--card-foreground) !important;
+}
+
+[data-bs-theme="dark"] .table-striped > tbody > tr:nth-of-type(odd) {
+  background-color: var(--muted) !important;
+  color: var(--card-foreground) !important;
+}
+
+[data-bs-theme="dark"] .table-bordered {
+  border-color: var(--border) !important;
+}
+
+[data-bs-theme="dark"] .table-bordered th,
+[data-bs-theme="dark"] .table-bordered td {
+  border-color: var(--border) !important;
+}
+
+[data-bs-theme="dark"] .table-primary {
+  background-color: var(--highlight-cyan) !important;
+  color: var(--highlight-text) !important;
+}
+
+[data-bs-theme="dark"] .table-primary th,
+[data-bs-theme="dark"] .table-primary td {
+  background-color: var(--highlight-cyan) !important;
+  color: var(--highlight-text) !important;
+}
+
+/* Custom Bootstrap Overrides */
+.btn-primary {
+  background-color: var(--primary);
+  border-color: var(--primary);
+  color: var(--primary-foreground);
+}
+
+.btn-primary:hover {
+  background-color: #1e40af;
+  border-color: #1e40af;
+}
+
+.btn-secondary {
+  background-color: var(--secondary);
+  border-color: var(--secondary);
+  color: var(--secondary-foreground);
+}
+
+.btn-accent {
+  background: linear-gradient(135deg, var(--accent), var(--gold));
+  border: none;
+  color: white;
+  font-weight: 600;
+}
+
+.btn-accent:hover {
+  background: linear-gradient(135deg, #0b8a7f, #d97706);
+  color: white;
+}
+
+.card {
+  background-color: var(--card);
+  border-color: var(--border);
+  color: var(--card-foreground);
+}
+
+/* Dark mode specific card overrides */
+[data-bs-theme="dark"] .card {
+  background-color: var(--card);
+  border-color: var(--border);
+  color: var(--card-foreground);
+}
+
+[data-bs-theme="dark"] .card-header {
+  background-color: var(--card);
+  border-color: var(--border);
+  color: var(--card-foreground);
+}
+
+[data-bs-theme="dark"] .card-body {
+  background-color: var(--card);
+  color: var(--card-foreground);
+}
+
+[data-bs-theme="dark"] .table {
+  background-color: var(--card);
+  color: var(--card-foreground);
+}
+
+[data-bs-theme="dark"] .table-light {
+  background-color: var(--muted);
+  color: var(--card-foreground);
+}
+
+[data-bs-theme="dark"] .table-striped > tbody > tr:nth-of-type(odd) {
+  background-color: var(--muted);
+  color: var(--card-foreground);
+}
+
+[data-bs-theme="dark"] .table-bordered {
+  border-color: var(--border);
+}
+
+[data-bs-theme="dark"] .table-bordered th,
+[data-bs-theme="dark"] .table-bordered td {
+  border-color: var(--border);
+}
+
+/* Dark mode form overrides */
+[data-bs-theme="dark"] .form-control {
+  background-color: var(--input);
+  border-color: var(--border);
+  color: var(--foreground);
+}
+
+[data-bs-theme="dark"] .form-control:focus {
+  background-color: var(--input);
+  border-color: var(--ring);
+  color: var(--foreground);
+  box-shadow: 0 0 0 0.2rem rgba(13, 148, 136, 0.25);
+}
+
+[data-bs-theme="dark"] .form-select {
+  background-color: var(--input);
+  border-color: var(--border);
+  color: var(--foreground);
+}
+
+[data-bs-theme="dark"] .form-select:focus {
+  background-color: var(--input);
+  border-color: var(--ring);
+  color: var(--foreground);
+  box-shadow: 0 0 0 0.2rem rgba(13, 148, 136, 0.25);
+}
+
+.form-control {
+  background-color: var(--input);
+  border-color: var(--border);
+  color: var(--foreground);
+}
+
+.form-control:focus {
+  background-color: var(--input);
+  border-color: var(--ring);
+  box-shadow: 0 0 0 0.2rem rgba(13, 148, 136, 0.25);
+  color: var(--foreground);
+}
+
+.form-select {
+  background-color: var(--input);
+  border-color: var(--border);
+  color: var(--foreground);
+}
+
+.form-select:focus {
+  background-color: var(--input);
+  border-color: var(--ring);
+  box-shadow: 0 0 0 0.2rem rgba(13, 148, 136, 0.25);
+  color: var(--foreground);
+}
+
+.table {
+  color: var(--foreground);
+}
+
+.table th {
+  background-color: var(--muted);
+  border-color: var(--border);
+  color: var(--foreground);
+}
+
+.table td {
+  border-color: var(--border);
+}
+
+.modal-content {
+  background-color: var(--card);
+  border-color: var(--border);
+  color: var(--card-foreground);
+}
+
+.modal-header {
+  border-bottom-color: var(--border);
+}
+
+.modal-footer {
+  border-top-color: var(--border);
+}
+
+/* Custom utility classes */
+.text-primary {
+  color: var(--primary) !important;
+}
+
+.text-accent {
+  color: var(--accent) !important;
+}
+
+.text-gold {
+  color: var(--gold) !important;
+}
+
+.bg-primary {
+  background-color: var(--primary) !important;
+}
+
+.bg-accent {
+  background-color: var(--accent) !important;
+}
+
+.bg-gold {
+  background-color: var(--gold) !important;
+}
+
+.bg-muted {
+  background-color: var(--muted) !important;
+}
+
+.border-primary {
+  border-color: var(--primary) !important;
+}
+
+.border-accent {
+  border-color: var(--accent) !important;
+}
+
+/* Custom component styles */
+.custom-card {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.custom-card-header {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 1rem;
+  margin-bottom: 1rem;
+}
+
+.custom-card-title {
+  color: var(--primary);
+  font-weight: 600;
+  margin: 0;
+}
+
+.custom-tooltip {
+  background-color: var(--popover);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--popover-foreground);
+  max-width: 300px;
+}
+
+/* Bootstrap Tooltip Customization */
+.tooltip {
+  font-size: 0.875rem;
+}
+
+.tooltip-inner {
+  background-color: var(--popover);
+  color: var(--popover-foreground);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.5rem;
+  max-width: 300px;
+  text-align: left;
+}
+
+.tooltip.bs-tooltip-top .tooltip-arrow::before {
+  border-top-color: var(--border);
+}
+
+.tooltip.bs-tooltip-bottom .tooltip-arrow::before {
+  border-bottom-color: var(--border);
+}
+
+.tooltip.bs-tooltip-start .tooltip-arrow::before {
+  border-left-color: var(--border);
+}
+
+.tooltip.bs-tooltip-end .tooltip-arrow::before {
+  border-right-color: var(--border);
+}
+
+/* Dark mode tooltip overrides */
+[data-bs-theme="dark"] .tooltip-inner {
+  background-color: var(--popover);
+  color: var(--popover-foreground);
+  border-color: var(--border);
+}
+
+[data-bs-theme="dark"] .tooltip.bs-tooltip-top .tooltip-arrow::before {
+  border-top-color: var(--border);
+}
+
+[data-bs-theme="dark"] .tooltip.bs-tooltip-bottom .tooltip-arrow::before {
+  border-bottom-color: var(--border);
+}
+
+[data-bs-theme="dark"] .tooltip.bs-tooltip-start .tooltip-arrow::before {
+  border-left-color: var(--border);
+}
+
+[data-bs-theme="dark"] .tooltip.bs-tooltip-end .tooltip-arrow::before {
+  border-right-color: var(--border);
+}
+
+/* Responsive utilities */
+@media (max-width: 768px) {
+  .custom-card {
+    padding: 1rem;
+  }
+}
